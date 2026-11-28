@@ -1,0 +1,737 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Teknologi Perkantoran Pink</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+/* Layout: header menu tetap di atas, satu kolom konten maks 1080px, tampilan berganti per bagian (hash #peralatan, #aplikasi, dst). */
+:root{
+  --bg:#fff4e6; --surface:#fffaf3; --surface-2:#fbe3e6; --fg:#3b1f2b; --muted:#7a5563; --line:#efd5cf;
+  --primary:#c2185b; --primary-fg:#ffffff; --mark:#ffb6d0; --mark-fg:#3b1f2b; --hl:#ffc9dd;
+  --good:#14764a; --good-bg:#dff3e8; --bad:#b3261e; --bad-bg:#fbe3e0;
+  --font-head:"Fredoka","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1f1219; --surface:#2a1823; --surface-2:#3a2230; --fg:#fbeaf0; --muted:#d0aebb; --line:#4a2f3f;
+    --primary:#ff8fba; --primary-fg:#2a1020; --mark:#ff9ec3; --mark-fg:#3b1f2b; --hl:#7d2f55;
+    --good:#66d6a0; --good-bg:#12362a; --bad:#ff948b; --bad-bg:#3d1a18;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1f1219; --surface:#2a1823; --surface-2:#3a2230; --fg:#fbeaf0; --muted:#d0aebb; --line:#4a2f3f;
+  --primary:#ff8fba; --primary-fg:#2a1020; --mark:#ff9ec3; --mark-fg:#3b1f2b; --hl:#7d2f55;
+  --good:#66d6a0; --good-bg:#12362a; --bad:#ff948b; --bad-bg:#3d1a18;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--primary)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+/* header */
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:relative;z-index:20}
+.topin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-block:.65rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--font-head);font-weight:700;color:var(--fg);text-decoration:none;font-size:1.05rem}
+.brand .mk{background:var(--mark);color:var(--mark-fg);padding:.1rem .45rem;border-radius:4px;font-size:.9rem}
+#nav{display:flex;flex-wrap:wrap;gap:.25rem}
+#nav a{color:var(--muted);text-decoration:none;padding:.4rem .75rem;border-radius:6px;font-weight:500;font-size:.95rem}
+#nav a:hover{background:var(--surface-2);color:var(--fg)}
+#nav a[aria-current="page"]{background:var(--primary);color:var(--primary-fg)}
+@media (min-width:760px){
+  .top{position:sticky;top:env(safe-area-inset-top,0px)}
+}
+
+main{padding-block:2rem 3rem}
+.view[hidden]{display:none}
+.view{display:flex;flex-direction:column;gap:2rem}
+.lead{color:var(--muted);max-width:65ch;margin-top:.6rem}
+.head{display:flex;flex-direction:column;gap:.25rem}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.mark{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);padding:0 .1em}
+
+/* buttons */
+.btn{font:inherit;font-weight:600;border:2px solid var(--primary);background:var(--primary);color:var(--primary-fg);padding:.6rem 1.1rem;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.3}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--primary)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.small{padding:.35rem .75rem;font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem;align-items:center}
+.hero-text{display:flex;flex-direction:column;gap:1.1rem}
+.paper{aspect-ratio:1/1;max-width:100%;border:1px solid var(--line);border-radius:12px;background-color:var(--surface);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;
+  position:relative;overflow:hidden}
+.paper .stamp{position:absolute;left:12%;bottom:14%;right:12%;background:var(--surface);border:2px solid var(--fg);padding:.9rem 1rem;border-radius:6px;font-family:var(--font-head)}
+.paper .stamp b{display:block;font-size:1.15rem}
+.paper .stamp span{font-size:.85rem;color:var(--muted);font-family:var(--font-body)}
+.paper .sheet{position:absolute;top:12%;left:12%;width:52%;height:34%;background:var(--surface);border:2px solid var(--fg);border-radius:6px;padding:.6rem}
+.paper .sheet i{display:block;height:6px;background:var(--surface-2);border-radius:3px;margin-bottom:.5rem}
+.paper .sheet i.hl{background:var(--mark);width:70%}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.paper{display:none}}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.25rem}
+.goals{margin:.8rem 0 0;padding-left:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.goals li::marker{color:var(--primary);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.mod{display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;min-width:0}
+.mod:hover{border-color:var(--primary)}
+.mod p{color:var(--muted);font-size:.93rem}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:.12rem .55rem;border-radius:99px;background:var(--surface-2);color:var(--muted);align-self:flex-start}
+.pill.done{background:var(--good-bg);color:var(--good)}
+.bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;background:var(--primary);border-radius:99px;transition:width .3s}
+.progress-line{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.93rem;color:var(--muted);margin-bottom:.5rem}
+
+/* peralatan */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:inherit;font-size:.92rem;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:.35rem .85rem;border-radius:99px;cursor:pointer}
+.chip:hover{border-color:var(--primary)}
+.chip[aria-pressed="true"]{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch}
+.flow .step{flex:1 1 150px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem}
+.flow .step b{display:block;font-family:var(--font-head)}
+.flow .step span{font-size:.88rem;color:var(--muted)}
+.flow .arr{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:620px){.flow .arr{display:none}}
+.eqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem;align-items:start}
+.eq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.eqhead{display:flex;justify-content:space-between;gap:.5rem;align-items:flex-start}
+.tag{font-size:.74rem;font-weight:600;border:1px solid var(--line);color:var(--muted);padding:.1rem .5rem;border-radius:4px;white-space:nowrap}
+.eq p{color:var(--muted);font-size:.95rem}
+.more{font:inherit;font-weight:600;font-size:.9rem;color:var(--primary);background:none;border:0;padding:0;cursor:pointer;align-self:flex-start;text-decoration:underline}
+.detail{display:flex;flex-direction:column;gap:.6rem;border-top:1px solid var(--line);padding-top:.7rem;font-size:.93rem}
+.detail[hidden]{display:none}
+.detail dt{font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.detail dd{margin:0 0 .4rem}
+.count{color:var(--muted);font-size:.93rem}
+.checks{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.6rem}
+.checks label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.checks input{margin-top:.35rem;width:18px;height:18px;accent-color:var(--primary);flex:none}
+.result-line{margin-top:1rem;font-weight:600}
+
+/* aplikasi */
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.tab{font:inherit;font-weight:500;font-size:.93rem;border:1px solid transparent;background:none;color:var(--muted);padding:.4rem .8rem;border-radius:6px;cursor:pointer}
+.tab:hover{background:var(--surface-2);color:var(--fg)}
+.tab[aria-selected="true"]{background:var(--primary);color:var(--primary-fg)}
+.tabpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:1rem}
+.tabpanel>div{min-width:0}
+.tabpanel h3{margin-bottom:.4rem}
+.apps{list-style:none;margin:.3rem 0 1rem;padding:0;display:flex;flex-direction:column;gap:.4rem}
+.apps li{display:flex;justify-content:space-between;gap:.6rem;align-items:center;border:1px solid var(--line);border-radius:8px;padding:.45rem .7rem;background:var(--bg)}
+.apps li span.t{font-size:.76rem;font-weight:600;color:var(--muted)}
+.feat{margin:.3rem 0 1rem;padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+.scroll-x{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface-2);font-family:var(--font-head);font-size:.85rem}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.sheet-demo input{font:inherit;width:6.5rem;padding:.3rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+.sheet-demo input.q{width:4.5rem}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;background:var(--surface-2);padding:.15rem .45rem;border-radius:4px}
+.note{background:var(--surface-2);border-radius:8px;padding:.75rem 1rem;font-size:.93rem}
+
+/* simulasi & kuis */
+.cases{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.8rem;counter-reset:c}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:.6rem 1.25rem;align-items:center;counter-increment:c}
+.case .q::before{content:counter(c) ". ";font-weight:700}
+.case select,.search{font:inherit;width:100%;padding:.5rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.case .fb{grid-column:1/-1;font-size:.93rem;padding:.55rem .8rem;border-radius:8px}
+.case .fb[hidden]{display:none}
+.case.ok .fb{background:var(--good-bg);color:var(--good)}
+.case.no .fb{background:var(--bad-bg);color:var(--bad)}
+@media (max-width:640px){.case{grid-template-columns:1fr}}
+.summary{font-family:var(--font-head);font-size:1.3rem;font-weight:700}
+.quiz{max-width:720px}
+.qmeta{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--muted);margin-bottom:.6rem}
+.qtext{font-family:var(--font-head);font-size:1.25rem;font-weight:500;margin:1rem 0}
+.opts{display:flex;flex-direction:column;gap:.6rem}
+.opt{font:inherit;text-align:left;width:100%;background:var(--bg);color:var(--fg);border:2px solid var(--line);padding:.7rem .9rem;border-radius:10px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt.ok{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{margin-top:1rem;font-size:.95rem}
+.score-big{font-family:var(--font-head);font-size:3rem;font-weight:700}
+.review{margin:1rem 0 0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.7rem}
+
+/* istilah */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.term{font:inherit;text-align:left;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;cursor:pointer;display:flex;flex-direction:column;gap:.5rem;min-height:130px;min-width:0}
+.term:hover{border-color:var(--primary)}
+.term b{font-family:var(--font-head);font-size:1.05rem}
+.term .def{color:var(--muted);font-size:.93rem}
+.term .hint{margin-top:auto;font-size:.8rem;color:var(--primary);font-weight:600}
+.term[aria-pressed="true"]{background:var(--surface-2)}
+
+/* gambar ilustrasi */
+.ill{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.4rem}
+.ill svg{display:block;width:100%;height:auto}
+.ill .s{stroke:var(--fg);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ill .t{stroke:var(--fg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ill .tp{stroke:var(--primary)}
+.ill .n{fill:none}
+.ill .a{fill:var(--surface)}
+.ill .b{fill:var(--surface-2)}
+.ill .y{fill:var(--mark)}
+.ill .p{fill:var(--primary)}
+.ill-sm{width:88px;margin-bottom:.5rem}
+.ill-sm .ill{padding:.15rem}
+.eq .use{color:var(--fg)}
+.ergo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:1.5rem;align-items:start}
+.ergo .checks{grid-template-columns:1fr}
+@media (max-width:760px){.ergo{grid-template-columns:1fr}}
+.opt{display:flex;gap:.75rem;align-items:flex-start}
+.opt .ltr{flex:none;width:1.9rem;height:1.9rem;border-radius:6px;background:var(--surface-2);color:var(--fg);display:grid;place-items:center;font-weight:700;font-family:var(--font-head)}
+.opt.ok .ltr{background:var(--good);color:var(--surface)}
+.opt.no .ltr{background:var(--bad);color:var(--surface)}
+.foot{color:var(--muted);font-size:.85rem;padding-block:1.5rem 2rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#beranda"><span class="mk">TP</span> Teknologi Perkantoran</a>
+    <nav id="nav" aria-label="Menu utama"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- BERANDA -->
+  <section class="view" id="v-beranda" aria-labelledby="h-beranda" hidden>
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Kelas X · SMK Manajemen Perkantoran dan Layanan Bisnis</p>
+        <h1 id="h-beranda">Peralatan dan Aplikasi <span class="mark">Teknologi Perkantoran</span></h1>
+        <p class="lead" style="margin-top:0">Kenali alat yang dipakai di meja kerja administrasi, pelajari aplikasi untuk surat, data, presentasi, dan rapat daring, lalu uji kemampuanmu lewat simulasi kasus dan kuis.</p>
+        <div class="row">
+          <a class="btn" href="#peralatan">Mulai belajar</a>
+          <a class="btn ghost" href="#kuis">Langsung ke kuis</a>
+        </div>
+      </div>
+      <div class="paper" aria-hidden="true">
+        <div class="sheet"><i class="hl"></i><i></i><i></i><i style="width:55%"></i></div>
+        <div class="stamp"><b>Arsip digital</b><span>Scan, simpan, bagikan</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:1.3rem">Tujuan pembelajaran</h2>
+      <p class="lead" style="margin-top:.3rem">Setelah memakai media ini, kamu mampu:</p>
+      <ol class="goals">
+        <li>Mengidentifikasi jenis dan fungsi peralatan kantor berdasarkan kelompoknya.</li>
+        <li>Menjelaskan kegunaan aplikasi perkantoran beserta contoh dokumen yang dihasilkan.</li>
+        <li>Memilih peralatan dan aplikasi yang tepat untuk tugas administrasi tertentu.</li>
+        <li>Menerapkan perawatan alat dan sikap kerja yang aman dan ergonomis.</li>
+      </ol>
+    </div>
+
+    <div>
+      <div class="progress-line"><span id="prog-text"></span><button class="btn ghost small" id="reset" type="button">Hapus progres</button></div>
+      <div class="bar" role="progressbar" aria-label="Bagian yang sudah dibuka" aria-valuemin="0" aria-valuemax="5" id="prog-bar-wrap"><div id="prog-bar" style="width:0%"></div></div>
+    </div>
+    <div class="cards" id="mods"></div>
+  </section>
+
+  <!-- PERALATAN -->
+  <section class="view" id="v-peralatan" aria-labelledby="h-peralatan" hidden>
+    <div class="head">
+      <p class="eyebrow">Bagian 1</p>
+      <h2 id="h-peralatan">Peralatan kantor</h2>
+      <p class="lead">Data bergerak dari masuk, diolah, keluar, lalu disimpan. Peralatan komunikasi dan pendukung membantu alur itu berjalan lancar dan aman.</p>
+    </div>
+    <div class="flow" aria-label="Alur data di kantor">
+      <div class="step"><div class="ill-sm" data-ill="kbm"></div><b>1. Input</b><span>Memasukkan data: keyboard, mouse, scanner</span></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="step"><div class="ill-sm" data-ill="komputer"></div><b>2. Proses</b><span>Mengolah data: komputer dan laptop</span></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="step"><div class="ill-sm" data-ill="printer"></div><b>3. Output</b><span>Menampilkan hasil: printer, proyektor</span></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="step"><div class="ill-sm" data-ill="simpan"></div><b>4. Simpan</b><span>Menyimpan arsip: hard disk, cloud</span></div>
+    </div>
+    <div>
+      <div class="chips" id="chips" role="group" aria-label="Filter kelompok peralatan"></div>
+      <p class="count" id="eqcount" style="margin-top:.7rem" aria-live="polite"></p>
+    </div>
+    <div class="eqgrid" id="eqgrid"></div>
+
+    <div class="panel">
+      <h2 style="font-size:1.3rem">Cek sikap kerja ergonomis</h2>
+      <p class="lead" style="margin-top:.3rem">Centang kebiasaan yang sudah kamu terapkan saat memakai komputer.</p>
+      <div class="ergo">
+        <div>
+          <ul class="checks" id="checks"></ul>
+          <p class="result-line" id="checkres" aria-live="polite"></p>
+        </div>
+        <div class="ill" id="ergoill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APLIKASI -->
+  <section class="view" id="v-aplikasi" aria-labelledby="h-aplikasi" hidden>
+    <div class="head">
+      <p class="eyebrow">Bagian 2</p>
+      <h2 id="h-aplikasi">Aplikasi perkantoran</h2>
+      <p class="lead">Pilih kelompok aplikasi untuk melihat gambar tampilannya, kegunaan, contoh produk, fitur penting, dan dokumen yang dihasilkan.</p>
+    </div>
+    <div>
+      <div class="tabs" role="tablist" id="tabs" aria-label="Kelompok aplikasi"></div>
+      <div class="tabpanel" id="tabpanel" role="tabpanel" tabindex="0"></div>
+    </div>
+
+    <div>
+      <h2 style="font-size:1.3rem;margin-bottom:.8rem">Jenis lisensi aplikasi</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>Jenis</th><th>Contoh</th><th>Kelebihan</th><th>Perlu diperhatikan</th></tr></thead>
+          <tbody>
+            <tr><td><b>Berbayar</b></td><td>Microsoft Office, Adobe Acrobat</td><td>Fitur lengkap dan dukungan resmi</td><td>Perlu lisensi. Memakai versi bajakan melanggar hak cipta.</td></tr>
+            <tr><td><b>Open source</b></td><td>LibreOffice</td><td>Gratis dan boleh dipasang di banyak komputer</td><td>Tampilan dokumen bisa sedikit berbeda saat dibuka di aplikasi lain.</td></tr>
+            <tr><td><b>Berbasis web</b></td><td>Google Docs, Sheets, Slides</td><td>Tanpa instalasi dan bisa disunting bersama</td><td>Butuh internet. Jaga keamanan kata sandi akun.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <h2 style="font-size:1.3rem;margin-bottom:.4rem">Coba lembar kerja</h2>
+      <p class="lead" style="margin:0 0 .8rem">Ubah jumlah atau harga. Subtotal dan total dihitung otomatis seperti rumus di Excel. Contoh ini hanya latihan, bukan data nyata.</p>
+      <div class="scroll-x sheet-demo">
+        <table>
+          <thead><tr><th>Barang</th><th class="num">Jumlah</th><th class="num">Harga satuan (Rp)</th><th class="num">Subtotal (Rp)</th></tr></thead>
+          <tbody id="sheetbody"></tbody>
+          <tfoot>
+            <tr><td colspan="3"><b>Total</b> <span class="formula">=SUM(D2:D4)</span></td><td class="num" id="sum-total"><b></b></td></tr>
+            <tr><td colspan="3">PPN 11% <span class="formula">=D5*11%</span></td><td class="num" id="sum-ppn"></td></tr>
+            <tr><td colspan="3"><b>Total dibayar</b> <span class="formula">=D5+D6</span></td><td class="num" id="sum-all"><b></b></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULASI -->
+  <section class="view" id="v-simulasi" aria-labelledby="h-simulasi" hidden>
+    <div class="head">
+      <p class="eyebrow">Bagian 3</p>
+      <h2 id="h-simulasi">Simulasi kasus kantor</h2>
+      <p class="lead">Kamu staf administrasi di sebuah perusahaan. Pilih alat atau aplikasi yang paling tepat untuk setiap tugas, lalu periksa jawabanmu. Ada dua pilihan yang tidak terpakai.</p>
+    </div>
+    <ol class="cases" id="cases"></ol>
+    <div class="row" style="align-items:center">
+      <button class="btn" id="simcheck" type="button">Periksa jawaban</button>
+      <button class="btn ghost" id="simreset" type="button">Ulangi</button>
+      <span class="summary" id="simsum" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- KUIS -->
+  <section class="view" id="v-kuis" aria-labelledby="h-kuis" hidden>
+    <div class="head">
+      <p class="eyebrow">Bagian 4</p>
+      <h2 id="h-kuis">Kuis</h2>
+      <p class="lead">10 soal pilihan ganda dengan pilihan A, B, atau C. Setiap jawaban langsung dibahas.</p>
+    </div>
+    <div class="panel quiz" id="quizbox" aria-live="polite"></div>
+  </section>
+
+  <!-- ISTILAH -->
+  <section class="view" id="v-istilah" aria-labelledby="h-istilah" hidden>
+    <div class="head">
+      <p class="eyebrow">Bagian 5</p>
+      <h2 id="h-istilah">Kartu istilah</h2>
+      <p class="lead">Ketuk kartu untuk melihat artinya. Ketuk lagi untuk menutup.</p>
+    </div>
+    <div style="max-width:360px">
+      <label for="search" class="sr">Cari istilah</label>
+      <input class="search" id="search" type="search" placeholder="Cari istilah, misalnya UPS">
+    </div>
+    <div class="terms" id="terms"></div>
+    <p class="count" id="termcount" aria-live="polite"></p>
+  </section>
+
+  <p class="foot">Media pembelajaran Teknologi Perkantoran untuk kelas X SMK Manajemen Perkantoran dan Layanan Bisnis. Bisa dibuka di komputer maupun ponsel.</p>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function rp(n){return Math.round(n).toLocaleString('id-ID')}
+
+/* ---------- progres ---------- */
+var STORE='tp-mplb-v2';
+function load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(prog))}catch(e){}}
+var prog=load(); prog.seen=prog.seen||{};
+
+/* ---------- data ---------- */
+var VIEWS=[
+ {id:'beranda',label:'Beranda'},{id:'peralatan',label:'Peralatan'},{id:'aplikasi',label:'Aplikasi'},
+ {id:'simulasi',label:'Simulasi'},{id:'kuis',label:'Kuis'},{id:'istilah',label:'Istilah'}
+];
+var MODS=[
+ {id:'peralatan',t:'Peralatan kantor',d:'16 peralatan dengan gambar dan penjelasan fungsinya.'},
+ {id:'aplikasi',t:'Aplikasi perkantoran',d:'Gambar tampilan aplikasi, fitur, dan latihan rumus.'},
+ {id:'simulasi',t:'Simulasi kasus',d:'Cocokkan 10 tugas kantor dengan alat atau aplikasi yang tepat.'},
+ {id:'kuis',t:'Kuis',d:'10 soal pilihan A, B, C dengan pembahasan langsung.'},
+ {id:'istilah',t:'Kartu istilah',d:'14 istilah penting untuk dihafal dan dipahami.'}
+];
+
+var KAT={input:'Input',olah:'Pengolah',output:'Output',komunikasi:'Komunikasi',simpan:'Penyimpanan',gandakan:'Penggandaan',pendukung:'Pendukung'};
+var EQ=[
+ {id:'komputer',n:'Komputer dan laptop',k:'olah',r:'Mengolah data dan menjalankan aplikasi perkantoran.',c:'PC desktop, laptop, all-in-one PC.',p:'Mengetik surat, menyusun laporan, mengelola data pegawai.',m:'Perbarui sistem operasi dan antivirus, bersihkan debu berkala, matikan lewat menu Shut down.'},
+ {id:'kbm',n:'Keyboard dan mouse',k:'input',r:'Memasukkan teks dan perintah ke komputer.',c:'Keyboard QWERTY, mouse optik, touchpad.',p:'Mengetik dokumen dan memilih menu atau berkas.',m:'Bersihkan sela tombol dengan kuas lembut. Jangan makan atau minum di dekat keyboard.'},
+ {id:'scanner',n:'Scanner',k:'input',r:'Mengubah dokumen fisik menjadi berkas digital.',c:'Flatbed scanner, sheet-fed scanner, scanner portabel.',p:'Mendigitalkan surat masuk, kontrak, dan arsip lama.',m:'Bersihkan kaca scanner dengan kain lembut. Pastikan dokumen bebas staples sebelum dipindai.'},
+ {id:'webcam',n:'Webcam dan headset',k:'komunikasi',r:'Menangkap gambar dan suara untuk rapat daring.',c:'Webcam USB, headset dengan mikrofon, speakerphone.',p:'Rapat dengan kantor cabang atau klien lewat video.',m:'Uji kamera dan suara sebelum rapat. Simpan headset dalam wadah agar kabel tidak rusak.'},
+ {id:'printer',n:'Printer',k:'output',r:'Mencetak dokumen digital ke kertas.',c:'Inkjet, laser, dot matrix, printer multifungsi.',p:'Mencetak surat resmi. Dot matrix dipakai untuk nota atau formulir rangkap berkarbon.',m:'Pakai kertas sesuai spesifikasi, ganti tinta atau toner tepat waktu, jalankan head cleaning bila hasil cetak bergaris.'},
+ {id:'proyektor',n:'Proyektor',k:'output',r:'Menampilkan layar komputer ke dinding atau layar besar.',c:'LCD projector, DLP projector.',p:'Presentasi laporan dalam rapat atau pelatihan.',m:'Setelah dipakai, biarkan kipas pendingin berhenti dulu sebelum kabel daya dicabut.'},
+ {id:'pabx',n:'Pesawat telepon dan PABX',k:'komunikasi',r:'PABX menghubungkan telepon internal dan saluran telepon luar.',c:'Telepon meja, telepon IP, sentral PABX.',p:'Menerima telepon, menyambungkan ke ekstensi, mencatat pesan.',m:'Letakkan gagang dengan benar. Sapa penelepon dengan ramah dan sebutkan nama perusahaan.'},
+ {id:'faks',n:'Mesin faksimile',k:'komunikasi',r:'Mengirim salinan dokumen lewat saluran telepon.',c:'Mesin faks, e-fax.',p:'Mengirim dokumen yang butuh tanda tangan basah ke mitra yang masih memakai faks.',m:'Gunakan kertas faks yang sesuai dan cek nomor tujuan sebelum mengirim. Kini banyak digantikan surel.'},
+ {id:'fotokopi',n:'Mesin fotokopi',k:'gandakan',r:'Memperbanyak dokumen dalam waktu singkat.',c:'Mesin fotokopi analog dan digital, mesin fotokopi multifungsi.',p:'Menggandakan notulen untuk dibagikan saat rapat.',m:'Bersihkan kaca dengan kain lembut. Jangan menarik kertas macet dengan paksa, ikuti petunjuk layar.'},
+ {id:'penjilid',n:'Mesin penjilid dan laminating',k:'gandakan',r:'Menjilid dokumen dan melapisi kertas dengan plastik.',c:'Penjilid spiral, penjilid thermal, mesin laminating.',p:'Menjilid laporan tahunan dan melaminating kartu atau sertifikat.',m:'Panaskan mesin sesuai waktu yang dianjurkan dan pakai plastik dengan ketebalan yang sesuai.'},
+ {id:'shredder',n:'Mesin penghancur kertas',k:'pendukung',r:'Menghancurkan dokumen agar isinya tidak bisa dibaca.',c:'Strip-cut shredder, cross-cut shredder.',p:'Memusnahkan dokumen rahasia yang masa simpannya sudah habis.',m:'Lepas staples besar dan klip, jangan melebihi kapasitas lembar, kosongkan wadah secara berkala.'},
+ {id:'simpan',n:'Flashdisk dan hard disk eksternal',k:'simpan',r:'Menyimpan dan memindahkan berkas secara fisik.',c:'Flashdisk, hard disk eksternal, SSD.',p:'Membuat salinan cadangan atau membawa berkas antar komputer.',m:'Cabut lewat menu Eject. Pindai dengan antivirus sebelum dibuka dan jangan jatuhkan hard disk.'},
+ {id:'cloud',n:'Penyimpanan awan (cloud)',k:'simpan',r:'Menyimpan berkas di server internet sehingga bisa dibuka dari mana saja.',c:'Google Drive, OneDrive, Dropbox.',p:'Berbagi folder arsip dengan seluruh tim dan mengatur siapa yang boleh menyunting.',m:'Atur hak akses dengan teliti, aktifkan verifikasi dua langkah, dan jangan bagikan kata sandi.'},
+ {id:'ups',n:'UPS dan stabilizer',k:'pendukung',r:'UPS memberi daya cadangan sementara. Stabilizer menjaga tegangan listrik tetap stabil.',c:'UPS 650 VA, UPS 1200 VA, stabilizer.',p:'Memberi waktu menyimpan pekerjaan dan mematikan komputer saat listrik padam.',m:'Jangan menyambung alat berdaya besar seperti heater atau mesin fotokopi ke UPS komputer.'},
+ {id:'kalkulator',n:'Kalkulator dan mesin hitung',k:'pendukung',r:'Menghitung angka dengan cepat dan akurat.',c:'Kalkulator ilmiah, mesin hitung dengan pita cetak.',p:'Memeriksa total nota atau rekap kas kecil.',m:'Simpan di tempat kering dan ganti baterai sebelum benar-benar habis.'},
+ {id:'absensi',n:'Mesin absensi sidik jari',k:'pendukung',r:'Mencatat kehadiran pegawai berdasarkan sidik jari.',c:'Fingerprint attendance machine, absensi wajah.',p:'Merekap kehadiran pegawai untuk bahan penggajian.',m:'Bersihkan sensor dengan kain lembut dan cadangkan data kehadiran secara berkala.'}
+];
+
+var APPS=[
+ {id:'kata',n:'Pengolah kata',g:'Menyusun dokumen teks seperti surat, memo, notulen, dan laporan.',a:[['Microsoft Word','Berbayar'],['LibreOffice Writer','Open source'],['Google Docs','Berbasis web']],f:['Mail merge untuk surat massal','Header, footer, dan nomor halaman','Daftar isi otomatis','Komentar dan riwayat perubahan'],d:'Surat dinas, surat penawaran, notulen rapat, laporan kegiatan.'},
+ {id:'lembar',n:'Lembar kerja',g:'Menghitung, merekap, dan menyajikan data dalam bentuk tabel dan grafik.',a:[['Microsoft Excel','Berbayar'],['LibreOffice Calc','Open source'],['Google Sheets','Berbasis web']],f:['Rumus seperti SUM, IF, dan VLOOKUP','Grafik otomatis','Filter dan urutkan data','Pivot table untuk rekap'],d:'Anggaran, rekap kehadiran, daftar inventaris, laporan keuangan sederhana.'},
+ {id:'presentasi',n:'Presentasi',g:'Menyampaikan informasi secara visual kepada audiens.',a:[['Microsoft PowerPoint','Berbayar'],['LibreOffice Impress','Open source'],['Google Slides','Berbasis web'],['Canva','Berbasis web']],f:['Tata letak slide dan master slide','Animasi dan transisi secukupnya','Catatan pembicara','Ekspor ke PDF'],d:'Laporan triwulan, materi pelatihan, profil perusahaan.'},
+ {id:'basisdata',n:'Basis data',g:'Menyimpan data terstruktur yang bisa dicari dan dilaporkan dengan cepat.',a:[['Microsoft Access','Berbayar'],['LibreOffice Base','Open source']],f:['Tabel dan relasi antartabel','Query untuk mencari data','Formulir entri data','Laporan siap cetak'],d:'Data pelanggan, data pegawai, buku tamu digital.'},
+ {id:'surel',n:'Surel dan kalender',g:'Berkorespondensi elektronik dan mengatur jadwal kerja.',a:[['Microsoft Outlook','Berbayar'],['Gmail','Berbasis web'],['Google Calendar','Berbasis web']],f:['Lampiran dan tanda tangan surel otomatis','Label dan filter pesan','Undangan rapat dan pengingat','Kalender bersama'],d:'Surel resmi, undangan rapat, jadwal pimpinan. Tulis subjek yang jelas dan salam pembuka yang sopan.'},
+ {id:'kolab',n:'Rapat dan kolaborasi',g:'Berkomunikasi dan bekerja bersama meski berbeda lokasi.',a:[['Microsoft Teams','Berbasis web'],['Zoom','Berbasis web'],['Google Meet','Berbasis web']],f:['Rapat video dan berbagi layar','Obrolan tim dan saluran proyek','Rekaman rapat','Penyuntingan dokumen bersama'],d:'Rapat dengan kantor cabang, koordinasi proyek, pelatihan daring.'},
+ {id:'awan',n:'Penyimpanan awan',g:'Menyimpan, membagikan, dan mencadangkan berkas lewat internet.',a:[['Google Drive','Berbasis web'],['Microsoft OneDrive','Berbasis web'],['Dropbox','Berbasis web']],f:['Akses dari berbagai perangkat','Pengaturan hak akses lihat atau sunting','Riwayat versi berkas','Sinkronisasi otomatis'],d:'Arsip digital bersama, folder proyek, cadangan dokumen penting.'},
+ {id:'pdf',n:'Pengolah PDF',g:'Membaca, menyunting, dan menandatangani dokumen berformat PDF.',a:[['Adobe Acrobat','Berbayar'],['Foxit PDF Reader','Gratis'],['LibreOffice Draw','Open source']],f:['Menggabung dan memisah halaman','Menambah komentar dan anotasi','Tanda tangan digital','Mengunci dokumen dengan kata sandi'],d:'Kontrak, surat keputusan, dokumen hasil pindai.'}
+];
+
+var CASES=[
+ {t:'Mengirim surat penawaran ke 50 pelanggan, masing-masing dengan nama dan alamat berbeda.',a:'Pengolah kata',w:'Fitur mail merge pada pengolah kata menggabungkan satu templat surat dengan daftar penerima.'},
+ {t:'Merekap gaji pegawai dan membuat grafik penjualan bulanan.',a:'Lembar kerja',w:'Lembar kerja punya rumus dan grafik otomatis untuk angka.'},
+ {t:'Memaparkan laporan triwulan kepada direksi dengan tampilan slide.',a:'Aplikasi presentasi',w:'Aplikasi presentasi dipakai untuk menyusun slide. Proyektor hanya menampilkannya.'},
+ {t:'Mengubah surat perjanjian bertanda tangan basah menjadi berkas digital.',a:'Scanner',w:'Scanner mengubah dokumen fisik menjadi gambar atau PDF.'},
+ {t:'Memusnahkan dokumen rahasia yang masa simpannya sudah habis.',a:'Mesin penghancur kertas',w:'Penghancur kertas menjamin isi dokumen tidak bisa dibaca lagi.'},
+ {t:'Rapat dengan kantor cabang di kota lain tanpa perlu bepergian.',a:'Video conference',w:'Video conference mempertemukan peserta lewat gambar dan suara melalui internet.'},
+ {t:'Menyimpan arsip bersama yang bisa dibuka seluruh tim dari mana saja.',a:'Penyimpanan awan',w:'Penyimpanan awan dapat diakses lewat internet dan hak aksesnya bisa diatur.'},
+ {t:'Menjaga data tidak hilang saat listrik padam mendadak.',a:'UPS',w:'UPS memberi daya cadangan sementara agar pekerjaan bisa disimpan.'},
+ {t:'Mencetak nota penjualan rangkap tiga berkarbon.',a:'Printer dot matrix',w:'Printer dot matrix mencetak dengan tumbukan sehingga bisa menembus kertas berkarbon.'},
+ {t:'Mengatur jadwal rapat dan mengirim undangan ke semua peserta.',a:'Surel dan kalender',w:'Surel dan kalender mengirim undangan sekaligus mengingatkan jadwal.'}
+];
+var CASE_OPTS=['Pengolah kata','Lembar kerja','Aplikasi presentasi','Scanner','Mesin penghancur kertas','Video conference','Penyimpanan awan','UPS','Printer dot matrix','Surel dan kalender','Mesin faksimile','Basis data'].sort(function(a,b){return a.localeCompare(b,'id')});
+
+var QUIZ=[
+ {q:'Perangkat yang mengubah dokumen kertas menjadi berkas digital adalah...',o:['Printer','Scanner','Proyektor'],a:1,e:'Scanner memindai dokumen fisik menjadi gambar atau PDF. Printer bekerja sebaliknya, yaitu mencetak berkas digital ke kertas.'},
+ {q:'Berikut ini yang termasuk perangkat output adalah...',o:['Mouse','Scanner','Proyektor'],a:2,e:'Proyektor menampilkan hasil pengolahan data. Mouse dan scanner justru memasukkan data ke komputer.'},
+ {q:'Aplikasi yang paling tepat untuk menyusun anggaran dengan rumus otomatis adalah...',o:['Lembar kerja','Pengolah kata','Aplikasi presentasi'],a:0,e:'Lembar kerja seperti Excel dan Calc dirancang untuk perhitungan, rekap data, dan grafik.'},
+ {q:'Fitur mail merge pada pengolah kata berguna untuk...',o:['Mengunci dokumen dengan kata sandi','Membuat surat massal dengan data penerima berbeda','Menambahkan animasi pada slide'],a:1,e:'Mail merge menggabungkan satu templat surat dengan daftar penerima, misalnya nama dan alamat.'},
+ {q:'PABX berfungsi untuk...',o:['Menyimpan berkas di internet','Menggandakan dokumen','Menghubungkan telepon internal dan saluran telepon luar'],a:2,e:'PABX adalah sentral telepon kantor yang mengatur sambungan antarekstensi dan ke luar kantor.'},
+ {q:'Printer yang cocok untuk mencetak nota rangkap berkarbon adalah...',o:['Dot matrix','Inkjet','Laser'],a:0,e:'Dot matrix mencetak dengan tumbukan jarum sehingga hasilnya menembus lembar berkarbon.'},
+ {q:'Setelah proyektor selesai dipakai, tindakan yang benar adalah...',o:['Langsung mencabut kabel daya','Menutup lensa saat lampu masih menyala','Membiarkan kipas pendingin berhenti dulu sebelum kabel dicabut'],a:2,e:'Lampu proyektor sangat panas. Kipas perlu menyelesaikan pendinginan agar lampu tidak cepat rusak.'},
+ {q:'Keunggulan penyimpanan awan dibandingkan flashdisk adalah...',o:['Tidak membutuhkan internet','Berkas bisa diakses dari banyak perangkat dan mudah dibagikan','Dijamin tidak bisa diretas'],a:1,e:'Cloud bisa dibuka dari berbagai perangkat dan hak aksesnya bisa diatur, tetapi tetap butuh internet dan akun yang aman.'},
+ {q:'Fungsi utama UPS adalah...',o:['Memberi daya cadangan sementara saat listrik padam','Menambah kapasitas penyimpanan','Mempercepat prosesor'],a:0,e:'UPS memberi waktu beberapa menit untuk menyimpan pekerjaan dan mematikan komputer dengan aman.'},
+ {q:'Dokumen rahasia yang masa simpannya habis sebaiknya...',o:['Dibuang ke tempat sampah biasa','Disimpan selamanya di laci','Dihancurkan dengan mesin penghancur kertas'],a:2,e:'Penghancuran menjamin isi dokumen tidak jatuh ke pihak yang tidak berhak.'}
+];
+
+var TERMS=[
+ ['Hardware','Perangkat keras yang bisa disentuh, seperti komputer, printer, dan scanner.'],
+ ['Software','Perangkat lunak berupa program yang menjalankan komputer, seperti sistem operasi dan aplikasi perkantoran.'],
+ ['Perangkat input','Alat untuk memasukkan data ke komputer, misalnya keyboard, mouse, dan scanner.'],
+ ['Perangkat output','Alat untuk menampilkan hasil pengolahan data, misalnya monitor, printer, dan proyektor.'],
+ ['Mail merge','Fitur penggabungan templat surat dengan daftar penerima untuk membuat surat massal.'],
+ ['Cloud storage','Penyimpanan berkas di server internet yang dapat diakses dari mana saja.'],
+ ['PABX','Private Automatic Branch Exchange, sentral telepon yang menghubungkan telepon internal dan saluran luar.'],
+ ['UPS','Uninterruptible Power Supply, alat pemberi daya cadangan sementara saat listrik padam.'],
+ ['Open source','Perangkat lunak yang kode programnya terbuka dan umumnya boleh dipakai gratis.'],
+ ['Ergonomi','Ilmu menata alat dan posisi kerja agar pekerja nyaman, aman, dan tidak cepat lelah.'],
+ ['Digitalisasi arsip','Proses mengubah dokumen fisik menjadi berkas digital agar mudah dicari dan disimpan.'],
+ ['Backup','Salinan cadangan data yang dipakai untuk memulihkan berkas bila aslinya hilang atau rusak.'],
+ ['Templat','Contoh dokumen siap pakai dengan format tetap yang tinggal diisi isinya.'],
+ ['Kolaborasi real-time','Bekerja bersama pada satu dokumen yang sama dan perubahannya langsung terlihat oleh semua.']
+];
+
+var ERGO=[
+ 'Layar sejajar atau sedikit di bawah garis pandang mata.',
+ 'Punggung bersandar pada kursi dan kaki menapak lantai.',
+ 'Siku membentuk sudut sekitar 90 derajat saat mengetik.',
+ 'Jarak mata ke layar kira-kira sepanjang satu lengan.',
+ 'Setiap 20 menit, lihat benda yang jauh selama 20 detik.',
+ 'Kabel tertata rapi dan tidak melintang di jalur jalan.'
+];
+
+/* ---------- gambar ilustrasi (SVG) ---------- */
+function sv(label,body){return '<svg viewBox="0 0 160 110" role="img" aria-label="'+label+'">'+body+'</svg>'}
+var WIN='<rect class="s a" x="14" y="8" width="132" height="96" rx="7"/><path class="t" d="M14 22h132"/><circle class="p" cx="24" cy="15" r="2.5"/><circle class="y" cx="32" cy="15" r="2.5"/>';
+var ILL={
+ komputer:sv('Gambar komputer desktop',`<rect class="s a" x="28" y="10" width="104" height="66" rx="6"/><rect class="s b" x="36" y="18" width="88" height="50" rx="2"/><rect class="y" x="44" y="26" width="34" height="8"/><path class="t" d="M44 45h64M44 54h46"/><path class="s a" d="M70 76v14h20V76"/><path class="s a" d="M50 94h60"/>`),
+ kbm:sv('Gambar keyboard dan mouse',`<rect class="s a" x="12" y="46" width="100" height="46" rx="6"/><path class="t" d="M24 58h8M40 58h8M56 58h8M72 58h8M88 58h8M24 69h8M40 69h8M56 69h8M72 69h8M88 69h8M36 80h48"/><rect class="s a" x="122" y="40" width="28" height="48" rx="14"/><path class="t" d="M122 62h28M136 40v22"/>`),
+ scanner:sv('Gambar scanner',`<path class="s a" d="M32 56L42 28h76l10 28z"/><rect class="s b" x="18" y="56" width="124" height="34" rx="6"/><rect class="s a" x="30" y="64" width="100" height="14" rx="2"/><rect class="s y" x="58" y="62" width="44" height="18" rx="1"/><path class="t tp" style="stroke-width:3" d="M26 71h108"/>`),
+ webcam:sv('Gambar webcam dan headset',`<circle class="s a" cx="58" cy="44" r="26"/><circle class="s p" cx="58" cy="44" r="13"/><circle class="a" cx="53" cy="39" r="3"/><path class="s a" d="M58 70v14M40 88h36"/><path class="t" d="M118 72v-8a16 16 0 0 1 32 0v8"/><rect class="s y" x="113" y="70" width="9" height="18" rx="4"/><rect class="s y" x="146" y="70" width="9" height="18" rx="4"/>`),
+ printer:sv('Gambar printer',`<rect class="s a" x="46" y="12" width="68" height="34" rx="2"/><path class="t" d="M56 22h48M56 31h32"/><rect class="s b" x="20" y="44" width="120" height="42" rx="7"/><rect class="s a" x="48" y="68" width="64" height="34" rx="2"/><path class="t" d="M58 78h44M58 87h30"/><circle class="s y" cx="124" cy="56" r="4"/><path class="t" d="M30 58h30"/>`),
+ proyektor:sv('Gambar proyektor',`<path class="y" style="opacity:.55" d="M94 62L138 28V90L94 76z"/><rect class="s a" x="140" y="22" width="10" height="74" rx="2"/><rect class="s b" x="14" y="52" width="86" height="36" rx="8"/><circle class="s p" cx="84" cy="70" r="11"/><circle class="a" cx="80" cy="66" r="3"/><path class="t" d="M26 66h22M26 76h14M28 88v8M86 88v8"/>`),
+ pabx:sv('Gambar pesawat telepon',`<path class="s b" d="M26 90L38 54H122L134 90z"/><rect class="s p" x="30" y="28" width="100" height="18" rx="9"/><path class="t" d="M46 46v8M114 46v8"/><circle class="s a" cx="62" cy="66" r="4"/><circle class="s a" cx="80" cy="66" r="4"/><circle class="s a" cx="98" cy="66" r="4"/><circle class="s a" cx="62" cy="78" r="4"/><circle class="s a" cx="80" cy="78" r="4"/><circle class="s a" cx="98" cy="78" r="4"/>`),
+ faks:sv('Gambar mesin faksimile',`<rect class="s a" x="52" y="10" width="56" height="40" rx="2"/><path class="t" d="M62 20h36M62 29h36M62 38h22"/><rect class="s b" x="22" y="48" width="116" height="44" rx="7"/><rect class="s y" x="32" y="56" width="34" height="12" rx="2"/><circle class="s a" cx="80" cy="62" r="3"/><circle class="s a" cx="92" cy="62" r="3"/><circle class="s a" cx="104" cy="62" r="3"/><path class="t" d="M34 80h92"/>`),
+ fotokopi:sv('Gambar mesin fotokopi',`<path class="s a" d="M30 40L38 22H122L130 40z"/><rect class="s b" x="18" y="40" width="124" height="52" rx="6"/><rect class="s y" x="104" y="50" width="28" height="12" rx="2"/><path class="t" d="M30 54h58"/><rect class="s a" x="30" y="70" width="64" height="14" rx="2"/><path class="t" d="M102 80h30"/>`),
+ penjilid:sv('Gambar mesin laminating',`<rect class="s a" x="52" y="14" width="56" height="46" rx="3"/><rect class="s n" x="47" y="9" width="66" height="56" rx="6" stroke-dasharray="5 4"/><path class="t" d="M62 26h36M62 35h36M62 44h22"/><rect class="s b" x="18" y="58" width="124" height="34" rx="7"/><path class="t" d="M30 70h100"/><circle class="s y" cx="126" cy="80" r="4"/>`),
+ shredder:sv('Gambar mesin penghancur kertas',`<rect class="s a" x="62" y="8" width="36" height="34" rx="2"/><path class="t" d="M70 18h20M70 27h20"/><rect class="s a" x="28" y="38" width="104" height="24" rx="6"/><path class="t" d="M42 50h76"/><path class="s b" d="M38 62h84l-6 36H44z"/><path class="t" d="M54 72v18M66 72v22M78 72v18M90 72v22M102 72v18"/>`),
+ simpan:sv('Gambar hard disk eksternal dan flashdisk',`<rect class="s b" x="14" y="26" width="84" height="60" rx="9"/><circle class="s a" cx="52" cy="56" r="20"/><circle class="s p" cx="52" cy="56" r="5"/><path class="t" d="M52 56l12-10"/><circle class="s y" cx="86" cy="38" r="3"/><rect class="s p" x="108" y="56" width="28" height="22" rx="4"/><rect class="s b" x="136" y="61" width="14" height="12" rx="1"/><circle class="a" cx="118" cy="67" r="3"/>`),
+ cloud:sv('Gambar penyimpanan awan',`<path class="s a" d="M44 84a20 20 0 0 1-2-40 30 30 0 0 1 58-8 22 22 0 0 1 16 48z"/><path class="t tp" style="stroke-width:4" d="M80 74V52M70 62l10-10 10 10"/>`),
+ ups:sv('Gambar UPS',`<rect class="s b" x="28" y="30" width="96" height="56" rx="7"/><path class="s y" d="M84 36L66 62h14L74 82l22-28H82z"/><circle class="s p" cx="42" cy="44" r="4"/><circle class="s a" cx="42" cy="58" r="4"/><path class="t" d="M124 58h14"/><rect class="s a" x="138" y="50" width="12" height="16" rx="2"/>`),
+ kalkulator:sv('Gambar kalkulator',`<rect class="s a" x="48" y="8" width="64" height="94" rx="7"/><rect class="s y" x="56" y="16" width="48" height="18" rx="2"/><circle class="s b" cx="62" cy="48" r="4"/><circle class="s b" cx="80" cy="48" r="4"/><circle class="s b" cx="98" cy="48" r="4"/><circle class="s b" cx="62" cy="60" r="4"/><circle class="s b" cx="80" cy="60" r="4"/><circle class="s b" cx="98" cy="60" r="4"/><circle class="s b" cx="62" cy="72" r="4"/><circle class="s b" cx="80" cy="72" r="4"/><circle class="s b" cx="98" cy="72" r="4"/><circle class="s b" cx="62" cy="84" r="4"/><circle class="s b" cx="80" cy="84" r="4"/><circle class="s p" cx="98" cy="84" r="4"/>`),
+ absensi:sv('Gambar mesin absensi sidik jari',`<rect class="s b" x="40" y="10" width="80" height="92" rx="9"/><rect class="s p" x="50" y="20" width="60" height="26" rx="3"/><circle class="s a" cx="80" cy="74" r="18"/><path class="t" d="M72 76a8 8 0 0 1 16 0M68 78a12 12 0 0 1 24 0M80 70v10"/>`)
+};
+var AILL={
+ kata:sv('Tampilan pengolah kata',WIN+`<rect class="s a" x="38" y="28" width="84" height="72" rx="2"/><rect class="y" x="46" y="52" width="46" height="9"/><path class="t" d="M46 40h68M46 56h68M46 70h68M46 82h44"/>`),
+ lembar:sv('Tampilan lembar kerja',WIN+`<rect class="b" x="24" y="28" width="112" height="12"/><rect class="y" x="76" y="52" width="30" height="11"/><rect class="s n" x="24" y="28" width="112" height="66"/><path class="t" d="M24 40h112M24 52h112M24 63h112M24 74h112M24 85h112M52 28v66M76 28v66M106 28v66"/>`),
+ presentasi:sv('Tampilan aplikasi presentasi',WIN+`<rect class="s b" x="22" y="30" width="22" height="14" rx="1"/><rect class="s b" x="22" y="48" width="22" height="14" rx="1"/><rect class="s b" x="22" y="66" width="22" height="14" rx="1"/><rect class="s a" x="52" y="28" width="86" height="58" rx="2"/><rect class="y" x="60" y="36" width="42" height="9"/><path class="t" d="M60 56h30M60 65h24M60 74h30"/><rect class="p" x="104" y="64" width="7" height="14"/><rect class="p" x="114" y="58" width="7" height="20"/><rect class="p" x="124" y="50" width="7" height="28"/>`),
+ basisdata:sv('Tampilan basis data',WIN+`<rect class="b" x="24" y="30" width="112" height="14"/><rect class="s n" x="24" y="30" width="112" height="62"/><path class="t" d="M24 44h112M24 57h112M24 70h112M24 81h112M58 30v62M96 30v62"/><circle class="s y" cx="116" cy="80" r="10"/><path class="t" d="M123 87l9 9"/>`),
+ surel:sv('Gambar surel dan kalender',`<rect class="s a" x="12" y="40" width="82" height="54" rx="6"/><path class="t" d="M14 44l39 28 39-28"/><rect class="s a" x="98" y="18" width="50" height="58" rx="6"/><path class="s y" d="M98 24a6 6 0 0 1 6-6h38a6 6 0 0 1 6 6v10H98z"/><circle class="p" cx="112" cy="50" r="5"/><path class="t" d="M124 50h14M108 63h8M124 63h14"/>`),
+ kolab:sv('Tampilan rapat video',`<rect class="s a" x="12" y="8" width="136" height="94" rx="7"/><rect class="s b" x="20" y="16" width="56" height="34" rx="3"/><rect class="s b" x="84" y="16" width="56" height="34" rx="3" style="stroke:var(--primary)"/><rect class="s b" x="20" y="56" width="56" height="34" rx="3"/><rect class="s b" x="84" y="56" width="56" height="34" rx="3"/><circle class="s a" cx="48" cy="29" r="6"/><path class="t" d="M37 47a11 9 0 0 1 22 0"/><circle class="s a" cx="112" cy="29" r="6"/><path class="t" d="M101 47a11 9 0 0 1 22 0"/><circle class="s a" cx="48" cy="69" r="6"/><path class="t" d="M37 87a11 9 0 0 1 22 0"/><circle class="s a" cx="112" cy="69" r="6"/><path class="t" d="M101 87a11 9 0 0 1 22 0"/><circle class="p" cx="72" cy="96" r="3"/><circle class="y" cx="82" cy="96" r="3"/>`),
+ awan:sv('Gambar penyimpanan awan terhubung ke laptop dan ponsel',`<path class="s a" d="M58 52a14 14 0 0 1-1-28 21 21 0 0 1 41-6 16 16 0 0 1 11 34z"/><path class="t tp" style="stroke-width:3" d="M80 44V28M73 34l7-7 7 7"/><rect class="s a" x="14" y="72" width="44" height="26" rx="3"/><path class="t" d="M8 102h56"/><rect class="s a" x="112" y="66" width="24" height="36" rx="4"/><circle class="a" cx="124" cy="96" r="1.5"/><path class="t" stroke-dasharray="4 4" d="M40 72L70 54M124 66L100 54"/>`),
+ pdf:sv('Gambar dokumen PDF',`<path class="s a" d="M46 8h50l24 24v70H46z"/><path class="s b" d="M96 8v24h24"/><path class="t" d="M56 44h44M56 54h56"/><rect class="s p" x="40" y="62" width="48" height="20" rx="3"/><text x="64" y="77" text-anchor="middle" style="fill:var(--primary-fg);font-size:13px;font-weight:700;font-family:Fredoka,Segoe UI,sans-serif">PDF</text><path class="t tp" style="stroke-width:3" d="M60 94q7-10 13 0t13 0"/>`)
+};
+var ERGOILL=`<svg viewBox="0 0 220 150" role="img" aria-label="Gambar posisi duduk yang benar di depan komputer"><path class="t" d="M8 140H212"/><rect class="s b" x="96" y="84" width="112" height="7" rx="1"/><path class="t" d="M200 91v49"/><rect class="s y" x="122" y="78" width="30" height="6" rx="1"/><rect class="s b" x="170" y="40" width="9" height="34" rx="2"/><path class="t" d="M175 74v10"/><path class="t" d="M30 62v46h48M56 108v26M40 134h32"/><path d="M50 106L47 68" style="stroke:var(--primary);stroke-width:10;stroke-linecap:round;fill:none"/><circle class="s a" cx="48" cy="50" r="11"/><path d="M50 106H98V134H110" style="stroke:var(--primary);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none"/><path d="M47 72L70 90L120 83" style="stroke:var(--primary);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none"/><path class="t" stroke-dasharray="4 4" d="M60 50H168"/><text x="96" y="36" style="fill:var(--fg);font-size:9px;font-family:Inter,system-ui,sans-serif">Mata sejajar layar</text><text x="8" y="26" style="fill:var(--fg);font-size:9px;font-family:Inter,system-ui,sans-serif">Punggung tegak</text><text x="100" y="72" style="fill:var(--fg);font-size:9px;font-family:Inter,system-ui,sans-serif">Siku sekitar 90 derajat</text><text x="114" y="128" style="fill:var(--fg);font-size:9px;font-family:Inter,system-ui,sans-serif">Kaki menapak</text></svg>`;
+function fillIllus(){
+  $$('[data-ill]').forEach(function(d){d.innerHTML='<div class="ill">'+ILL[d.getAttribute('data-ill')]+'</div>'});
+  var e=$('#ergoill'); if(e) e.innerHTML=ERGOILL;
+}
+
+/* ---------- navigasi ---------- */
+var nav=$('#nav');
+nav.innerHTML=VIEWS.map(function(v){return '<a href="#'+v.id+'" data-v="'+v.id+'">'+v.label+'</a>'}).join('');
+
+function show(id){
+  if(!VIEWS.some(function(v){return v.id===id})) id='beranda';
+  VIEWS.forEach(function(v){$('#v-'+v.id).hidden=(v.id!==id)});
+  $$('#nav a').forEach(function(a){
+    if(a.getAttribute('data-v')===id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  if(id!=='beranda'){prog.seen[id]=true;save()}
+  renderHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+
+/* ---------- beranda ---------- */
+function renderHome(){
+  var n=MODS.filter(function(m){return prog.seen[m.id]}).length;
+  $('#prog-text').textContent=n+' dari '+MODS.length+' bagian sudah dibuka';
+  $('#prog-bar').style.width=(n/MODS.length*100)+'%';
+  $('#prog-bar-wrap').setAttribute('aria-valuenow',n);
+  $('#mods').innerHTML=MODS.map(function(m,i){
+    var extra='';
+    if(m.id==='kuis'&&typeof prog.quiz==='number') extra=' · skor terbaik '+prog.quiz+'/'+QUIZ.length;
+    if(m.id==='simulasi'&&typeof prog.sim==='number') extra=' · skor terbaik '+prog.sim+'/'+CASES.length;
+    var done=prog.seen[m.id];
+    return '<a class="mod" href="#'+m.id+'"><span class="pill'+(done?' done':'')+'">Bagian '+(i+1)+(done?' · sudah dibuka':'')+'</span><h3>'+m.t+'</h3><p>'+m.d+extra+'</p></a>';
+  }).join('');
+}
+$('#reset').addEventListener('click',function(){prog={seen:{}};save();renderHome()});
+
+/* ---------- peralatan ---------- */
+var filter='all';
+function renderChips(){
+  var keys=['all'].concat(Object.keys(KAT));
+  $('#chips').innerHTML=keys.map(function(k){
+    return '<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(k===filter)+'">'+(k==='all'?'Semua':KAT[k])+'</button>';
+  }).join('');
+}
+function renderEq(){
+  var list=EQ.filter(function(e){return filter==='all'||e.k===filter});
+  $('#eqcount').textContent='Menampilkan '+list.length+' dari '+EQ.length+' peralatan';
+  $('#eqgrid').innerHTML=list.map(function(e){
+    return '<article class="eq"><div class="ill">'+ILL[e.id]+'</div><div class="eqhead"><h3>'+e.n+'</h3><span class="tag">'+KAT[e.k]+'</span></div>'+
+      '<p>'+e.r+'</p>'+'<p class="use"><b>Dipakai untuk:</b> '+e.p+'</p>'+
+      '<button type="button" class="more" aria-expanded="false" aria-controls="d-'+e.id+'">Lihat detail</button>'+
+      '<dl class="detail" id="d-'+e.id+'" hidden><dt>Contoh</dt><dd>'+e.c+'</dd><dt>Perawatan dan keselamatan</dt><dd>'+e.m+'</dd></dl></article>';
+  }).join('');
+}
+$('#chips').addEventListener('click',function(ev){
+  var b=ev.target.closest('.chip'); if(!b) return;
+  filter=b.getAttribute('data-k'); renderChips(); renderEq();
+});
+$('#eqgrid').addEventListener('click',function(ev){
+  var b=ev.target.closest('.more'); if(!b) return;
+  var d=document.getElementById(b.getAttribute('aria-controls'));
+  var open=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',String(!open));
+  b.textContent=open?'Lihat detail':'Tutup detail';
+  d.hidden=open;
+});
+$('#checks').innerHTML=ERGO.map(function(t,i){
+  return '<li><label for="erg'+i+'"><input type="checkbox" id="erg'+i+'"><span>'+t+'</span></label></li>';
+}).join('');
+$('#checks').addEventListener('change',function(){
+  var n=$$('#checks input:checked').length;
+  var msg=n===ERGO.length?'Bagus, semua kebiasaan sudah kamu terapkan.':(n>=4?'Sudah baik. Lengkapi sisanya agar lebih nyaman.':'Coba terapkan satu per satu mulai hari ini.');
+  $('#checkres').textContent=n+' dari '+ERGO.length+' kebiasaan diterapkan. '+msg;
+});
+
+/* ---------- aplikasi ---------- */
+var tabIdx=0;
+function renderTabs(){
+  $('#tabs').innerHTML=APPS.map(function(a,i){
+    return '<button type="button" role="tab" class="tab" id="tab-'+a.id+'" aria-selected="'+(i===tabIdx)+'" aria-controls="tabpanel" tabindex="'+(i===tabIdx?0:-1)+'" data-i="'+i+'">'+a.n+'</button>';
+  }).join('');
+  var a=APPS[tabIdx];
+  var p=$('#tabpanel');
+  p.setAttribute('aria-labelledby','tab-'+a.id);
+  p.innerHTML='<div><div class="ill" style="margin-bottom:1rem">'+AILL[a.id]+'</div><h3>'+a.n+'</h3><p style="color:var(--muted);margin-bottom:1rem">'+a.g+'</p>'+
+    '<h3 style="font-size:.95rem">Contoh aplikasi</h3><ul class="apps">'+a.a.map(function(x){return '<li><span>'+x[0]+'</span><span class="t">'+x[1]+'</span></li>'}).join('')+'</ul></div>'+
+    '<div><h3 style="font-size:.95rem">Fitur penting</h3><ul class="feat">'+a.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
+    '<h3 style="font-size:.95rem">Dokumen yang dihasilkan</h3><p class="note" style="margin-top:.4rem">'+a.d+'</p></div>';
+}
+$('#tabs').addEventListener('click',function(ev){
+  var b=ev.target.closest('.tab'); if(!b) return;
+  tabIdx=+b.getAttribute('data-i'); renderTabs();
+});
+$('#tabs').addEventListener('keydown',function(ev){
+  var k=ev.key; if(k!=='ArrowRight'&&k!=='ArrowLeft') return;
+  ev.preventDefault();
+  tabIdx=(tabIdx+(k==='ArrowRight'?1:APPS.length-1))%APPS.length;
+  renderTabs(); $('#tab-'+APPS[tabIdx].id).focus();
+});
+
+/* latihan lembar kerja */
+var ROWS=[['Kertas A4 (rim)',5,52000],['Tinta printer (botol)',2,85000],['Map folder (buah)',20,3500]];
+$('#sheetbody').innerHTML=ROWS.map(function(r,i){
+  return '<tr><td>'+r[0]+'</td><td class="num"><input class="q" type="number" min="0" id="qty'+i+'" value="'+r[1]+'" aria-label="Jumlah '+r[0]+'"></td>'+
+    '<td class="num"><input type="number" min="0" step="500" id="prc'+i+'" value="'+r[2]+'" aria-label="Harga satuan '+r[0]+'"></td>'+
+    '<td class="num" id="sub'+i+'"></td></tr>';
+}).join('');
+function calc(){
+  var total=0;
+  ROWS.forEach(function(r,i){
+    var q=Math.max(0,parseFloat($('#qty'+i).value)||0);
+    var p=Math.max(0,parseFloat($('#prc'+i).value)||0);
+    var s=q*p; total+=s; $('#sub'+i).textContent=rp(s);
+  });
+  var ppn=total*0.11;
+  $('#sum-total').innerHTML='<b>'+rp(total)+'</b>';
+  $('#sum-ppn').textContent=rp(ppn);
+  $('#sum-all').innerHTML='<b>'+rp(total+ppn)+'</b>';
+}
+$('#sheetbody').addEventListener('input',calc);
+calc();
+
+/* ---------- simulasi ---------- */
+function buildCases(){
+  $('#cases').innerHTML=CASES.map(function(c,i){
+    return '<li class="case" id="case'+i+'"><p class="q">'+c.t+'</p>'+
+      '<div><label class="sr" for="sel'+i+'">Pilihan untuk tugas '+(i+1)+'</label><select id="sel'+i+'"><option value="">Pilih jawaban</option>'+
+      CASE_OPTS.map(function(o){return '<option>'+o+'</option>'}).join('')+'</select></div>'+
+      '<p class="fb" id="fb'+i+'" hidden></p></li>';
+  }).join('');
+  $('#simsum').textContent='';
+}
+$('#simcheck').addEventListener('click',function(){
+  var score=0,empty=0;
+  CASES.forEach(function(c,i){
+    var v=$('#sel'+i).value, li=$('#case'+i), fb=$('#fb'+i);
+    li.classList.remove('ok','no');
+    if(!v){empty++;fb.hidden=true;return}
+    fb.hidden=false;
+    if(v===c.a){score++;li.classList.add('ok');fb.textContent='Benar. '+c.w}
+    else{li.classList.add('no');fb.textContent='Belum tepat. Jawaban yang benar: '+c.a+'. '+c.w}
+  });
+  if(empty){$('#simsum').textContent='Masih ada '+empty+' tugas yang belum dijawab.';return}
+  $('#simsum').textContent='Skor: '+score+' dari '+CASES.length;
+  if(typeof prog.sim!=='number'||score>prog.sim){prog.sim=score;save()}
+});
+$('#simreset').addEventListener('click',buildCases);
+
+/* ---------- kuis ---------- */
+var qOrder=[],qi=0,qscore=0,qwrong=[];
+function quizStart(){
+  qOrder=QUIZ.map(function(_,i){return i});qi=0;qscore=0;qwrong=[];
+  quizQuestion();
+}
+function quizIntro(){
+  var box=$('#quizbox');
+  box.innerHTML='<h3>Siap menguji pemahamanmu?</h3><p class="lead">Pilih satu jawaban: A, B, atau C. Setiap jawaban langsung dibahas.'+
+    (typeof prog.quiz==='number'?' Skor terbaikmu '+prog.quiz+' dari '+QUIZ.length+'.':'')+'</p>'+
+    '<div class="row" style="margin-top:1rem"><button class="btn" type="button" id="qstart">Mulai kuis</button></div>';
+  $('#qstart').addEventListener('click',quizStart);
+}
+function quizQuestion(){
+  var item=QUIZ[qOrder[qi]];
+  var opts=item.o.map(function(t,i){return {t:t,ok:i===item.a}});
+  var box=$('#quizbox');
+  box.innerHTML='<div class="qmeta"><span>Soal '+(qi+1)+' dari '+QUIZ.length+'</span><span>Benar: '+qscore+'</span></div>'+
+    '<div class="bar" aria-hidden="true"><div style="width:'+(qi/QUIZ.length*100)+'%"></div></div>'+
+    '<p class="qtext">'+item.q+'</p><div class="opts" id="opts">'+
+    opts.map(function(o,i){return '<button type="button" class="opt" data-ok="'+o.ok+'"><span class="ltr">'+'ABC'.charAt(i)+'</span><span>'+o.t+'</span></button>'}).join('')+'</div>'+
+    '<div id="qfeed"></div>';
+  $('#opts').addEventListener('click',function(ev){
+    var b=ev.target.closest('.opt'); if(!b) return;
+    var ok=b.getAttribute('data-ok')==='true';
+    $$('.opt').forEach(function(x){
+      x.disabled=true;
+      if(x.getAttribute('data-ok')==='true') x.classList.add('ok');
+    });
+    if(ok){qscore++}else{b.classList.add('no');qwrong.push(item)}
+    var last=qi===QUIZ.length-1;
+    $('#qfeed').innerHTML='<p class="expl"><b>'+(ok?'Benar. ':'Belum tepat. ')+'</b>'+(ok?'':'Jawaban yang benar: '+'ABC'.charAt(item.a)+'. ')+item.e+'</p>'+
+      '<div class="row" style="margin-top:1rem"><button class="btn" type="button" id="qnext">'+(last?'Lihat hasil':'Soal berikutnya')+'</button></div>';
+    $('#qnext').focus();
+    $('#qnext').addEventListener('click',function(){
+      if(last){quizResult()}else{qi++;quizQuestion()}
+    });
+  });
+}
+function quizResult(){
+  if(typeof prog.quiz!=='number'||qscore>prog.quiz){prog.quiz=qscore;save();renderHome()}
+  var pct=Math.round(qscore/QUIZ.length*100);
+  var msg=pct>=85?'Sangat baik. Kamu menguasai materi ini.':(pct>=70?'Baik. Pelajari lagi bagian yang masih keliru.':'Ulangi materi Peralatan dan Aplikasi, lalu coba kuis lagi.');
+  var box=$('#quizbox');
+  box.innerHTML='<p class="eyebrow">Hasil</p><p class="score-big">'+qscore+' / '+QUIZ.length+'</p><p class="lead" style="margin-top:.2rem">'+pct+'%. '+msg+'</p>'+
+    (qwrong.length?'<h3 style="margin-top:1.5rem">Soal yang perlu diulang</h3><ol class="review">'+qwrong.map(function(w){return '<li>'+w.q+'<br><span style="color:var(--muted)">Jawaban: '+'ABC'.charAt(w.a)+'. '+w.o[w.a]+'. '+w.e+'</span></li>'}).join('')+'</ol>':'<p style="margin-top:1rem">Semua soal terjawab benar.</p>')+
+    '<div class="row" style="margin-top:1.5rem"><button class="btn" type="button" id="qagain">Ulangi kuis</button><a class="btn ghost" href="#peralatan">Pelajari materi</a></div>';
+  $('#qagain').addEventListener('click',quizStart);
+}
+
+/* ---------- istilah ---------- */
+function renderTerms(){
+  var q=$('#search').value.trim().toLowerCase();
+  var list=TERMS.filter(function(t){return !q||t[0].toLowerCase().indexOf(q)>-1||t[1].toLowerCase().indexOf(q)>-1});
+  $('#termcount').textContent=list.length?list.length+' istilah ditampilkan':'Tidak ada istilah yang cocok.';
+  $('#terms').innerHTML=list.map(function(t){
+    return '<button type="button" class="term" aria-pressed="false"><b>'+t[0]+'</b><span class="def" hidden>'+t[1]+'</span><span class="hint">Lihat arti</span></button>';
+  }).join('');
+}
+$('#terms').addEventListener('click',function(ev){
+  var b=ev.target.closest('.term'); if(!b) return;
+  var on=b.getAttribute('aria-pressed')==='true';
+  b.setAttribute('aria-pressed',String(!on));
+  $('.def',b).hidden=on;
+  $('.hint',b).textContent=on?'Lihat arti':'Tutup';
+});
+$('#search').addEventListener('input',renderTerms);
+
+/* ---------- mulai ---------- */
+fillIllus();renderChips();renderEq();renderTabs();buildCases();quizIntro();renderTerms();
+show(location.hash.slice(1));
+})();
+</script>
+
+</body></html>
